@@ -1731,6 +1731,53 @@ bool DAutomap::clipMline (mline_t *ml, fline_t *fl)
 	fl->b.x = CXMTOF(ml->b.x);
 	fl->b.y = CYMTOF(ml->b.y);
 
+	// VIVI: tried to use a matrix to transform this into a 3d view. i gotta try doing something simpler. lol
+#if 0
+	// normalize
+
+	FVector3 A(fl->a.x, fl->a.y, 0);
+	FVector3 B(fl->b.x, fl->b.y, 0);
+
+	//A -= FVector3(m_w/2, m_h/2, 0);
+	//A = A.ScaleXYZ(FVector3(1/(m_w/2), 1/(m_h/2), 1));
+	//B -= FVector3(m_w/2, m_h/2, 0);
+	//B = B.ScaleXYZ(FVector3(1/(m_w/2), 1/(m_h/2), 1));
+
+	// transform as if projected from perspective
+	VSMatrix perspective;
+	VSMatrix lookat;
+	VSMatrix perspm;
+
+	perspective.loadIdentity();
+	lookat.loadIdentity();
+	lookat.lookAt(0, 1000, 500, 0, 0, 0, 0, 0, 1);
+	perspm.loadIdentity();
+	perspm.perspective(1.5, 1, -1, 1);
+	perspective.multMatrix(lookat);
+	perspective.multMatrix(perspm);
+
+	FVector4 A4(A.X, A.Y, 0, 1);
+	FVector4 B4(B.X, B.Y, 0, 1);
+
+	A4 = perspective.multVector4(A4);
+	B4 = perspective.multVector4(B4);
+
+	A = FVector3(A4.X/A4.W, A4.Y/A4.W, 0);
+	B = FVector3(B4.X/A4.W, B4.Y/A4.W, 0);
+
+	// back
+
+	A = A.ScaleXYZ(FVector3((m_w/2), (m_h/2), 1));
+	A += FVector3(m_w/2, m_h/2, 0);
+	B = B.ScaleXYZ(FVector3((m_w/2), (m_h/2), 1));
+	B += FVector3(m_w/2, m_h/2, 0);
+
+	fl->a.x = A.X;
+	fl->a.y = A.Y;
+	fl->b.x = B.X;
+	fl->b.y = B.Y;
+#endif
+
 	DOOUTCODE(outcode1, fl->a.x, fl->a.y);
 	DOOUTCODE(outcode2, fl->b.x, fl->b.y);
 
@@ -1802,6 +1849,7 @@ bool DAutomap::clipMline (mline_t *ml, fline_t *fl)
 void DAutomap::drawMline (mline_t *ml, const AMColor &color)
 {
 	fline_t fl;
+
 
 	if (clipMline (ml, &fl))
 	{

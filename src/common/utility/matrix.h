@@ -59,6 +59,17 @@ class alignas(16) VSMatrix
 		void rotate(float angle, float x, float y, float z);
 		void loadIdentity();
 		void multVector(float *aVector);
+ex
+		template <typename VectorType>
+		TVector4<VectorType> multVector4(const TVector4<VectorType>& v)
+		{
+			TVector4<VectorType> R;
+			R.X = (mMatrix[0] * v.X) + (mMatrix[1] * v.Y) + (mMatrix[2] * v.Z) + (mMatrix[3] * v.W);
+			R.Y = (mMatrix[4] * v.X) + (mMatrix[5] * v.Y) + (mMatrix[6] * v.Z) + (mMatrix[7] * v.W);
+			R.Z = (mMatrix[8] * v.X) + (mMatrix[9] * v.Y) + (mMatrix[10] * v.Z) + (mMatrix[11] * v.W);
+			R.W = (mMatrix[12] * v.X) + (mMatrix[13] * v.Y) + (mMatrix[14] * v.Z) + (mMatrix[15] * v.W);
+			return R;
+		}
 		
 		void multMatrix(const float *aMatrix); // aMatrix **MUST** be 16-byte aligned
 
