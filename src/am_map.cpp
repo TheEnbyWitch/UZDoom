@@ -1767,9 +1767,9 @@ bool DAutomap::clipMline (mline_t *ml, fline_t *fl)
 
 	// back
 
-	A = A.ScaleXYZ(FVector3((m_w/2), (m_h/2), 1));
+	//A = A.ScaleXYZ(FVector3((m_w/2), (m_h/2), 1));
 	A += FVector3(m_w/2, m_h/2, 0);
-	B = B.ScaleXYZ(FVector3((m_w/2), (m_h/2), 1));
+	//B = B.ScaleXYZ(FVector3((m_w/2), (m_h/2), 1));
 	B += FVector3(m_w/2, m_h/2, 0);
 
 	fl->a.x = A.X;
