@@ -28,7 +28,6 @@
 #include "doomstat.h"
 
 #include "actor.h"
-#include "i_time.h"
 #include "m_argv.h"
 #include "p_effect.h"
 #include "p_local.h"
@@ -357,8 +356,6 @@ void P_SpawnParticle(FLevelLocals *Level, const DVector3 &pos, const DVector3 &v
 {
 	particle_t *particle = NewParticle(Level, !!(flags & SPF_REPLACE));
 
-	if (lifetime <= 0) lifetime = GameTicRate;
-
 	if (particle)
 	{
 		particle->Pos = pos;
@@ -673,6 +670,8 @@ struct TrailSegment
 	double sounddist;
 };
 
+
+
 void P_DrawRailTrail(AActor *source, TArray<SPortalHit> &portalhits, int color1, int color2, double maxdiff, int flags, PClassActor *spawnclass, DAngle angle, int duration, double sparsity, double drift, int SpiralOffset, DAngle pitch)
 {
 	double length = 0;
@@ -864,7 +863,7 @@ void P_DrawRailTrail(AActor *source, TArray<SPortalHit> &portalhits, int color1,
 		for (i = trail_steps; i; i--)
 		{
 			// [XA] inner trail uses a different default duration (33).
-			int innerduration = (duration == 0) ? TICRATE-2 : duration;
+			int innerduration = (duration == 0) ? 33 : duration;
 			particle_t *p = JitterParticle (source->Level, innerduration, (float)drift);
 
 			if (!p)
