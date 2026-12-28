@@ -59,7 +59,7 @@ class alignas(16) VSMatrix
 		void rotate(float angle, float x, float y, float z);
 		void loadIdentity();
 		void multVector(float *aVector);
-ex
+
 		template <typename VectorType>
 		TVector4<VectorType> multVector4(const TVector4<VectorType>& v)
 		{
