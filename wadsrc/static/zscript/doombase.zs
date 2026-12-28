@@ -265,7 +265,7 @@ class Thinker : Object native play
 
 	static clearscope int Tics2Seconds(int tics)
 	{
-		return int(tics / GameTicRate);
+		return int(tics / TICRATE);
 	}
 
 	//===========================================================================

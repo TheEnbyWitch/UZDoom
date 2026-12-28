@@ -123,13 +123,13 @@ extend class PlayerPawn
 		}
 
 		if (!duration)
-			duration = 40 * GameTicRate;
+			duration = DEFMORPHTICS;
 
 		if (spawnType == GetClass())
 		{
 			// Player is already a beast.
 			if (Alternative && bCanSuperMorph
-				&& GetMorphTics() < duration - GameTicRate
+				&& GetMorphTics() < duration - TICRATE
 				&& !FindInventory("PowerWeaponLevel2", true))
 			{
 				// Make a super chicken.
@@ -267,7 +267,7 @@ extend class PlayerPawn
 
 			if (!res)
 			{
-				SetMorphTics(2 * GameTicRate);
+				SetMorphTics(2 * TICRATE);
 				return false;
 			}
 		}
